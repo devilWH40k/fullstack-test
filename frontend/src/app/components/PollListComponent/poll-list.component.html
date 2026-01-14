@@ -1,0 +1,49 @@
+<div class="polls-page">
+  <div class="header">
+    <h1>Polls</h1>
+    <button class="primary" (click)="openCreateModal()">Create Poll</button>
+  </div>
+
+  <div *ngIf="isLoading" class="status">Loading polls...</div>
+  <div *ngIf="errorMessage" class="status error">{{ errorMessage }}</div>
+
+  <ul class="poll-list" *ngIf="!isLoading && polls.length > 0">
+    <li *ngFor="let poll of polls" class="poll-item">
+      <h2>{{ poll.title }}</h2>
+      <div class="options">
+        <span>{{ poll.optionA }}</span>
+        <span>{{ poll.optionB }}</span>
+      </div>
+      <small>Created at: {{ poll.createdAt | date: 'short' }}</small>
+    </li>
+  </ul>
+
+  <div *ngIf="!isLoading && polls.length === 0" class="status">No polls yet.</div>
+
+  <div class="modal-backdrop" *ngIf="isCreateModalOpen">
+    <div class="modal">
+      <h2>Create Poll</h2>
+      <form (ngSubmit)="createPoll()">
+        <label>
+          Title
+          <input type="text" [(ngModel)]="newPoll.title" name="title" required />
+        </label>
+
+        <label>
+          Option A
+          <input type="text" [(ngModel)]="newPoll.optionA" name="optionA" required />
+        </label>
+
+        <label>
+          Option B
+          <input type="text" [(ngModel)]="newPoll.optionB" name="optionB" required />
+        </label>
+
+        <div class="actions">
+          <button type="button" (click)="closeCreateModal()">Cancel</button>
+          <button type="submit" class="primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
